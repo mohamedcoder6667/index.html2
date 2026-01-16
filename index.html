@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Complex Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="lang_en.js"></script>
+    <script src="lang_ar.js"></script>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --secondary: #64748b;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            min-height: 85vh;
+        }
+        
+        /* Login Styles */
+        .login-container {
+            display: flex;
+            height: 100%;
+        }
+        
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+        
+        .login-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .login-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .login-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            height: 100%;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            height: calc(100vh - 80px);
+            position: fixed;
+            left: 0;
+            top: 80px;
+            overflow-y: auto;
+        }
+        
+        .sidebar-item {
+            padding: 15px 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 3px solid transparent;
+        }
+        
+        .sidebar-item:hover, .sidebar-item.active {
+            background: rgba(255,255,255,0.1);
+            border-left-color: var(--primary);
+        }
+        
+        .sidebar-item i {
+            font-size: 1.2rem;
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 40px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        
+        .section-header {
+            margin-bottom: 30px;
+        }
+        
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .salon-card i { color: var(--primary); }
+        .carwash-card i { color: var(--secondary); }
+        .laundry-card i { color: var(--success); }
+        .desalination-card i { color: var(--warning); }
+        .accountant-card i { color: var(--danger); }
+        
+        .stat-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .report-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .report-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .report-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .report-table th,
+        .report-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .report-table th {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+        
+        .arabic-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+        
+        .arabic-btn:hover {
+            background: #0ea5e9;
+        }
+        
+        .lang-toggle {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+        
+        .lang-toggle:hover {
+            background: #0ea5e9;
+        }
+        
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+            margin-right: 15px;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        
+        .sidebar-toggle:hover {
+            background: var(--light-gray);
+        }
+        
+        .sidebar.hidden {
+            display: none;
+        }
+        
+        .main-content.full-width {
+            margin-left: 0;
+        }
+        
+        /* Communication Section */
+        .communication-section {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .file-upload {
+            border: 2px dashed var(--light-gray);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.05);
+        }
+        
+        .file-upload i {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .message-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            margin: 15px 0;
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .send-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .send-btn:hover {
+            background: #0da271;
+            transform: translateY(-2px);
+        }
+        
+        .print-btn {
+            background: var(--warning);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .print-btn:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+        
+        /* Messages display */
+        .messages-container {
+            margin-top: 30px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .message-item {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .message-content {
+            line-height: 1.5;
+        }
+        
+        .file-attachment {
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 992px) {
+            .login-container {
+                flex-direction: column;
+            }
+            .login-left, .login-right {
+                width: 100%;
+                padding: 30px;
+            }
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+            .main-content {
+                margin-left: 200px;
+                padding: 20px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .header {
+                padding: 15px 20px;
+            }
+            .communication-section {
+                margin: 20px 0;
+            }
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .main-content, .main-content * {
+                visibility: visible;
+            }
+            .main-content {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .main-content::before {
+                content: url('mada-logo.png.png');
+                display: block;
+                height: 50px;
+                margin-bottom: 20px;
+            }
+            .header, .sidebar, .sidebar-toggle, .arabic-btn, .logout-btn {
+                display: none !important;
+            }
+            #notifIcon { display: none !important; }
+        }
+        /* Modal for report filling */
+        .modal-backdrop {
+            position: fixed;
+            left: 0; top: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .modal {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            width: 90%;
+            max-width: 720px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .modal h3 { margin-bottom: 10px; }
+        .modal .row { display:flex; gap:10px; margin-bottom:10px; }
+        .modal .row > * { flex:1; }
+        .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div class="login-container" id="loginPage">
+            <div class="login-left">
+                <div class="logo">
+                    <img src="mada-logo.png.png" alt="Mada Ping Logo" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                </div>
+                <h1 class="login-title">Service Complex</h1>
+                <p class="login-subtitle">Multi-Service Management System</p>
+                <div style="margin-top: 40px;">
+                    <i class="fas fa-copyright"></i> Al Mada 2026
+                </div>
+            </div>
+            <div class="login-right">
+                <div style="text-align: right; margin-bottom: 20px;">
+                    <button class="lang-toggle" onclick="toggleLanguage()">العربية</button>
+                </div>
+                <h2 style="font-size: 2rem; margin-bottom: 30px; color: var(--dark);">Sign In</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">User ID</label>
+                        <input type="text" id="username" placeholder="Enter your user ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="login-btn">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard" id="dashboard">
+            <div class="header">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                <div style="display: flex; align-items: center;">
+                    <img src="mada-logo.png.png" alt="Mada Ping Logo" style="height: 40px; margin-right: 10px;">
+                    <h1 id="dashboardTitle">Service Complex Dashboard</h1>
+                </div>
+                <div class="user-info">
+                    <button class="arabic-btn" onclick="toggleLanguage()">العربية</button>
+                    <div class="user-avatar" id="userAvatar" title="Profile" onclick="openProfileModal()" style="cursor:pointer">U</div>
+                        <div class="notif" id="notifIcon" title="Notifications" onclick="openReportsModal()" style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-right:8px;">
+                            <i class="fas fa-bell"></i>
+                            <span id="notifCount" style="background:var(--danger);color:white;padding:2px 6px;border-radius:12px;font-size:0.8rem;display:inline-block;">0</span>
+                        </div>
+                        <span id="userName">User</span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+            
+            <div class="sidebar" id="sidebar">
+                <!-- Sidebar items will be populated based on user role -->
+            </div>
+            
+            <div class="main-content" id="mainContent">
+                <!-- Content will be loaded based on user role and section -->
+            </div>
+            <!-- Modal backdrop for report/file send -->
+            <div class="modal-backdrop" id="modalBackdrop">
+                <div class="modal" id="modal">
+                    <!-- content injected dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User database (mock data - in real app this would be server-side)
+        const users = {
+            // Your account
+            "1998": { 
+                password: "hats", 
+                name: "Ahmed Hassan", 
+                role: "admin", 
+                department: "all",
+                passwordChanged: false
+            },
+            // Manager
+            "1989": { 
+                password: "mada", 
+                name: "Fatima Al Mada", 
+                role: "manager", 
+                department: "all",
+                passwordChanged: false
+            },
+            // Accountant
+            "accountant": { 
+                password: "acc123", 
+                name: "Omar Saleh", 
+                role: "accountant", 
+                department: "accounting",
+                passwordChanged: false
+            },
+            // Salon users
+            "1001": { password: "123456", name: "Layla Ahmed", role: "user", department: "salon", passwordChanged: false },
+            "1002": { password: "123456", name: "Sara Mohamed", role: "user", department: "salon", passwordChanged: false },
+            // Car wash users
+            "2001": { password: "123456", name: "Khalid Hassan", role: "user", department: "carwash", passwordChanged: false },
+            "2002": { password: "123456", name: "Youssef Ali", role: "user", department: "carwash", passwordChanged: false },
+            // Laundry users
+            "3001": { password: "123456", name: "Noura Saleh", role: "user", department: "laundry", passwordChanged: false },
+            "3002": { password: "123456", name: "Amira Omar", role: "user", department: "laundry", passwordChanged: false },
+            // Desalination users
+            "4001": { password: "123456", name: "Mohamed Ibrahim", role: "user", department: "desalination", passwordChanged: false },
+            "4002": { password: "123456", name: "Hassan Mahmoud", role: "user", department: "desalination", passwordChanged: false }
+        };
+
+        // Messages store (in-memory demo). In real app this would come from the server.
+        const messages = [
+            { sender: 'Accountant', time: 'Jan 5, 2026 - 2:30 PM', content: 'Monthly financial reports are ready for review. Please check the attached documents.', attachments: ['Financial_Report_Jan2026.pdf'] },
+            { sender: 'Salon Manager', time: 'Jan 4, 2026 - 11:15 AM', content: 'We need to order more hair coloring supplies. Inventory is running low.', attachments: [] }
+        ];
+
+        let currentUser = null;
+        let currentSection = 'overview';
+        let currentLanguage = 'en';
+
+        // helper to read labels from language files
+        function getLabel(path) {
+            try {
+                const parts = path.split('.');
+                let cur = window.LANG && window.LANG[currentLanguage];
+                for (let p of parts) {
+                    if (!cur) return '';
+                    cur = cur[p];
+                }
+                return cur || '';
+            } catch (e) { return ''; }
+        }
+
+        // Local storage helpers
+        function loadFromStorage(key, fallback) {
+            try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch(e){return fallback;}
+        }
+        function saveToStorage(key, value) {
+            try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){console.warn('storage error', e);} 
+        }
+
+        // initialize persisted data
+        const persistedUsers = loadFromStorage('sc_users', null);
+        if (persistedUsers) {
+            // merge persisted users (don't overwrite built-ins unless changed)
+            Object.assign(users, persistedUsers);
+        }
+        const persistedMessages = loadFromStorage('sc_messages', null);
+        if (persistedMessages) {
+            messages.length = 0; messages.push(...persistedMessages);
+        }
+        const persistedReports = loadFromStorage('sc_reports', []);
+        let reports = persistedReports || [];
+        const storedLang = loadFromStorage('sc_lang', null);
+        if (storedLang) currentLanguage = storedLang;
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (users[username] && users[username].password === password) {
+                currentUser = {
+                    id: username,
+                    ...users[username]
+                };
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                updateDashboard();
+                
+                // In real app: This would be a secure session
+                console.log("Logged in as:", currentUser.name, "(", currentUser.role, ")");
+            } else {
+                alert(currentLanguage === 'ar' ? 'بيانات الاعتماد غير صحيحة. يرجى المحاولة مرة أخرى.' : 'Invalid credentials. Please try again.');
+            }
+        });
+        
+        function updateDashboard() {
+            // Update header
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0);
+            document.getElementById('userName').textContent = currentUser.name + ' (' + currentUser.id + ')';
+            
+            // Build sidebar based on role
+            const sidebar = document.getElementById('sidebar');
+            sidebar.innerHTML = '';
+            
+            if (currentUser.role === 'admin' || currentUser.role === 'manager') {
+                // Admin and Manager see everything
+                sidebar.innerHTML = `
+                    <div class="sidebar-item active" onclick="showSection('overview')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>${getLabel('header.overview') || (currentLanguage === 'ar' ? 'نظرة عامة' : 'Overview')}</span>
+                    </div>
+                    <div class="sidebar-item" onclick="showSection('salon')">
+                        <i class="fas fa-cut"></i>
+                        <span>${getLabel('header.salon') || (currentLanguage === 'ar' ? 'صالون المدى' : 'Salon Al Mada')}</span>
+                    </div>
+                    <div class="sidebar-item" onclick="showSection('carwash')">
+                        <i class="fas fa-car"></i>
+                        <span>${getLabel('header.carwash') || (currentLanguage === 'ar' ? 'مغاسل السيارات' : 'Car Wash Al Mada')}</span>
+                    </div>
+                    <div class="sidebar-item" onclick="showSection('laundry')">
+                        <i class="fas fa-tshirt"></i>
+                        <span>${getLabel('header.laundry') || (currentLanguage === 'ar' ? 'مغسلة المدى الاتوماتيكيه' : 'Laundry Al Mada')}</span>
+                    </div>
+                    <div class="sidebar-item" onclick="showSection('desalination')">
+                        <i class="fas fa-tint"></i>
+                        <span>${getLabel('header.desalination') || (currentLanguage === 'ar' ? 'تحلية مياة المدى' : 'Desalination Al Mada')}</span>
+                    </div>
+                    <div class="sidebar-item" onclick="showSection('accounting')">
+                        <i class="fas fa-calculator"></i>
+                        <span>${getLabel('header.accounting') || (currentLanguage === 'ar' ? 'محاسبة' : 'Accounting')}</span>
+                    </div>
+                    <div class="sidebar-item" onclick="showSection('communication')">
+                        <i class="fas fa-comments"></i>
+                        <span>${getLabel('header.messages') || (currentLanguage === 'ar' ? 'رسائل' : 'Messages')}</span>
+                    </div>
+                `;
+            } else if (currentUser.role === 'accountant') {
+                // Accountant sees accounting and messages
+                sidebar.innerHTML = `
+                    <div class="sidebar-item active" onclick="showSection('accounting')">
+                        <i class="fas fa-calculator"></i>
+                        <span>${getLabel('header.accounting') || (currentLanguage === 'ar' ? 'نظرة عامة على المحاسبة' : 'Accounting Overview')}</span>
+                    </div>
+                    <div class="sidebar-item" onclick="showSection('communication')">
+                        <i class="fas fa-comments"></i>
+                        <span>${getLabel('header.messages') || (currentLanguage === 'ar' ? 'رسائل' : 'Messages')}</span>
+                    </div>
+                `;
+            } else {
+                // Regular users see only their department and messages (overview restricted)
+                const departmentMap = {
+                    'salon': { icon: 'fa-cut', name: currentLanguage === 'ar' ? 'صالون المدى' : 'Salon Al Mada' },
+                    'carwash': { icon: 'fa-car', name: currentLanguage === 'ar' ? 'مغاسل السيارات' : 'Car Wash Al Mada' },
+                    'laundry': { icon: 'fa-tshirt', name: currentLanguage === 'ar' ? 'مغسلة المدى الاتوماتيكيه' : 'Laundry Al Mada' },
+                    'desalination': { icon: 'fa-tint', name: currentLanguage === 'ar' ? 'تحلية مياة المدى' : 'Desalination Al Mada' }
+                };
+                
+                const dept = departmentMap[currentUser.department];
+                sidebar.innerHTML = `
+                    <div class="sidebar-item active" onclick="showSection('${currentUser.department}')">
+                        <i class="fas ${dept.icon}"></i>
+                        <span>${dept.name}</span>
+                    </div>
+                    <div class="sidebar-item" onclick="showSection('communication')">
+                        <i class="fas fa-comments"></i>
+                        <span>${getLabel('header.messages') || (currentLanguage === 'ar' ? 'رسائل' : 'Messages')}</span>
+                    </div>
+                `;
+            }
+            
+            // Load initial content
+            showSection(currentSection);
+        }
+        
+        function showSection(sectionId) {
+            currentSection = sectionId;
+            
+            // Update active sidebar item
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event?.currentTarget?.classList.add('active');
+            
+            const content = document.getElementById('mainContent');
+            const title = document.getElementById('dashboardTitle');
+            
+            switch(sectionId) {
+                case 'overview':
+                    title.textContent = currentLanguage === 'ar' ? 'نظرة عامة على الأعمال' : 'Business Overview';
+                    content.innerHTML = getOverviewContent();
+                    break;
+                case 'salon':
+                    title.textContent = currentLanguage === 'ar' ? 'إدارة صالون المدى' : 'Salon Al Mada Management';
+                    content.innerHTML = getDepartmentContent('salon', 'fas fa-cut', currentLanguage === 'ar' ? 'صالون المدى' : 'Salon Al Mada');
+                    break;
+                case 'carwash':
+                    title.textContent = currentLanguage === 'ar' ? 'إدارة مغاسل المدى للسيارات' : 'Al Mada Car Wash Management';
+                    content.innerHTML = getDepartmentContent('carwash', 'fas fa-car', currentLanguage === 'ar' ? 'مغاسل المدى للسيارات' : 'Al Mada Car Wash');
+                    break;
+                case 'laundry':
+                    title.textContent = currentLanguage === 'ar' ? 'إدارة مغسلة المدى الاتوماتيكية' : 'Al Mada Laundry Management';
+                    content.innerHTML = getDepartmentContent('laundry', 'fas fa-tshirt', currentLanguage === 'ar' ? 'مغسلة المدى الاتوماتيكية' : 'Al Mada Laundry');
+                    break;
+                case 'desalination':
+                    title.textContent = currentLanguage === 'ar' ? 'إدارة تحلية مياه المدى' : 'Al Mada Desalination Management';
+                    content.innerHTML = getDepartmentContent('desalination', 'fas fa-tint', currentLanguage === 'ar' ? 'تحلية مياه المدى' : 'Al Mada Desalination');
+                    break;
+                case 'accounting':
+                    title.textContent = currentLanguage === 'ar' ? 'قسم المحاسبة' : 'Accounting Department';
+                    content.innerHTML = getAccountingContent();
+                    break;
+                case 'communication':
+                    title.textContent = currentLanguage === 'ar' ? 'الرسائل والملفات' : 'Messages & Files';
+                    content.innerHTML = getCommunicationContent();
+                    break;
+            }
+            
+            // Set up form handlers
+            setupFormHandlers(sectionId);
+            // enable parallax mouse-follow for visual sections
+            enableParallax();
+        }
+
+        let _parallaxHandler = null;
+        function enableParallax() {
+            const container = document.getElementById('mainContent');
+            if (!container) return;
+            disableParallax();
+            _parallaxHandler = function(e) {
+                const rect = container.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const dx = (e.clientX - cx) / rect.width;
+                const dy = (e.clientY - cy) / rect.height;
+                const cards = container.querySelectorAll('.stat-card, .report-card');
+                cards.forEach((c, i) => {
+                    const depth = 6 + (i % 5);
+                    const tx = dx * depth;
+                    const ty = dy * depth;
+                    c.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+                });
+            };
+            window.addEventListener('mousemove', _parallaxHandler);
+        }
+
+        function disableParallax() {
+            if (_parallaxHandler) {
+                window.removeEventListener('mousemove', _parallaxHandler);
+                _parallaxHandler = null;
+                // reset transforms
+                const container = document.getElementById('mainContent');
+                if (container) container.querySelectorAll('.stat-card, .report-card').forEach(c => c.style.transform = '');
+            }
+        }
+        
+        function getOverviewContent() {
+            const isAr = currentLanguage === 'ar';
+            return `
+                <div class="section-header">
+                    <h2>${isAr ? 'نظرة عامة على الأعمال' : 'Business Overview'}</h2>
+                    <p>${isAr ? 'تحليلات شاملة عبر جميع أقسام الخدمات' : 'Comprehensive analytics across all service departments'}</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card salon-card">
+                        <i class="fas fa-cut"></i>
+                        <h3>${isAr ? 'صالون المدى' : 'Salon Al Mada'}</h3>
+                        <div class="value">SD 3,000,000</div>
+                        <p>${isAr ? 'الإيرادات اليومية' : 'Daily Revenue'}</p>
+                        <p style="font-size: 0.9rem; color: var(--gray); margin-top: 5px;">
+                            ${currentUser.role === 'admin' || currentUser.role === 'manager' || currentUser.department === 'salon' ? 
+                              (isAr ? 'الربح: SD 2,000,000' : 'Profit: SD 2,000,000') : 
+                              (isAr ? 'الربح: سري' : 'Profit: Confidential')}
+                        </p>
+                    </div>
+                    <div class="stat-card carwash-card">
+                        <i class="fas fa-car"></i>
+                        <h3>${isAr ? 'مغاسل المدى للسيارات' : 'Al Mada Car Wash'}</h3>
+                        <div class="value">10,000 SD</div>
+                        <p>${isAr ? 'الإيرادات اليومية' : 'Daily Revenue'}</p>
+                        <p style="font-size: 0.9rem; color: var(--gray); margin-top: 5px;">
+                            ${currentUser.role === 'admin' || currentUser.role === 'manager' || currentUser.department === 'carwash' ? 
+                              (isAr ? 'الربح:  SD 1,000,000' : 'Profit: SD 1,000,000') : 
+                              (isAr ? 'الربح: سري' : 'Profit: Confidential')}
+                        </p>
+                    </div>
+                    <div class="stat-card laundry-card">
+                        <i class="fas fa-tshirt"></i>
+                        <h3>${isAr ? 'مغسلة المدى الاتوماتيكية' : 'Al Mada Laundry'}</h3>
+                        <div class="value">SD 26,000,000</div>
+                        <p>${isAr ? 'الإيرادات اليومية' : 'Daily Revenue'}</p>
+                        <p style="font-size: 0.9rem; color: var(--gray); margin-top: 5px;">
+                            ${currentUser.role === 'admin' || currentUser.role === 'manager' || currentUser.department === 'laundry' ? 
+                              (isAr ? 'الربح:   SD 26,000,000' : 'Profit: SD 26,000,000') : 
+                              (isAr ? 'الربح: سري' : 'Profit: Confidential')}
+                        </p>
+                    </div>
+                    <div class="stat-card desalination-card">
+                        <i class="fas fa-tint"></i>
+                        <h3>${isAr ? 'تحلية مياه المدى' : 'Al Mada Desalination'}</h3>
+                        <div class="value">$3,100</div>
+                        <p>${isAr ? 'الإيرادات اليومية' : 'Daily Revenue'}</p>
+                        <p style="font-size: 0.9rem; color: var(--gray); margin-top: 5px;">
+                            ${currentUser.role === 'admin' || currentUser.role === 'manager' || currentUser.department === 'desalination' ? 
+                              (isAr ? 'الربح: SD 1,860' : 'Profit: SD 1,860') : 
+                              (isAr ? 'الربح: سري' : 'Profit: Confidential')}
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="report-grid">
+                    <div class="report-card">
+                        <h3><i class="fas fa-chart-bar"></i> ${isAr ? 'الأداء الشهري' : 'Monthly Performance'}</h3>
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>${isAr ? 'الخدمة' : 'Service'}</th>
+                                    <th>${isAr ? 'الإيرادات' : 'Revenue'}</th>
+                                    <th>${isAr ? 'الربح' : 'Profit'}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>${isAr ? 'صالون المدى' : 'Salon Al Mada'}</td><td>SD 7,500,500</td><td>${currentUser.role === 'admin' || currentUser.role === 'manager' || currentUser.department === 'salon' ? 'SD 44,100' : 'Confidential'}</td></tr>
+                                <tr><td>${isAr ? 'مغاسل المدى للسيارات' : 'Al Mada Car Wash'}</td><td>SD 56,700</td><td>${currentUser.role === 'admin' || currentUser.role === 'manager' || currentUser.department === 'carwash' ? 'SD 34,020' : 'Confidential'}</td></tr>
+                                <tr><td>${isAr ? 'مغسلة المدى الاتوماتيكية' : 'Al Mada Laundry'}</td><td>SD 36,900</td><td>${currentUser.role === 'admin' || currentUser.role === 'manager' || currentUser.department === 'laundry' ? 'SD 22,140' : 'Confidential'}</td></tr>
+                                <tr><td>${isAr ? 'تحلية مياه المدى' : 'Al Mada Desalination'}</td><td>SD 93,000</td><td>${currentUser.role === 'admin' || currentUser.role === 'manager' || currentUser.department === 'desalination' ? 'SD 55,800' : 'Confidential'}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="report-card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> ${isAr ? 'التنبيهات والإشعارات' : 'Alerts & Notifications'}</h3>
+                        <div style="line-height: 1.6;">
+                            <p style="margin-bottom: 10px;">⚠️ ${isAr ? 'مغسلة السيارات: عايزين ازبيرات اضافيه وزيوت   ' : 'Car Wash: Water consumption above average'}</p>
+                            <p style="margin-bottom: 10px;">✅ ${isAr ? 'الصالون: تحقيق الارباح جيد' : 'Salon Al Mada: Monthly target achieved'}</p>
+                            <p style="margin-bottom: 10px;">⚠️ ${isAr ? 'مغسلة المدى الاتوماتيكيه:  المخزون عايز صابون غسيل' : 'Al Mada Laundry: Inventory low on detergent'}</p>
+                            <p>✅ ${isAr ? 'التحلية: العمل بكفاءة مثالية' : 'Al Mada Desalination: System operating at optimal efficiency'}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="report-card" style="margin-top: 30px;">
+                    <h3><i class="fas fa-list-ol"></i> ${isAr ? 'قائمة أرقام السجلات العامة' : 'General Record Numbers List'}</h3>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>${isAr ? 'رقم السجل' : 'Record Number'}</th>
+                                <th>${isAr ? 'القسم' : 'Department'}</th>
+                                <th>${isAr ? 'التاريخ' : 'Date'}</th>
+                                <th>${isAr ? 'الحالة' : 'Status'}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1001</td><td>${isAr ? 'صالون' : 'Salon'}</td><td>2026-01-01</td><td>${isAr ? 'مكتمل' : 'Completed'}</td></tr>
+                            <tr><td>2001</td><td>${isAr ? 'غسيل سيارات' : 'Car Wash'}</td><td>2026-01-02</td><td>${isAr ? 'مكتمل' : 'Completed'}</td></tr>
+                            <tr><td>3001</td><td>${isAr ? 'غسيل ملابس' : 'Laundry'}</td><td>2026-01-03</td><td>${isAr ? 'قيد التنفيذ' : 'In Progress'}</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <button class="send-btn" onclick="addReport('overview')"><i class="fas fa-plus"></i> ${isAr ? 'إضافة تقرير' : 'Add Report'}</button>
+                    <button class="print-btn" onclick="exportToPDF()"><i class="fas fa-file-pdf"></i> ${isAr ? 'تصدير إلى PDF' : 'Export to PDF'}</button>
+                </div>
+            `;
+        }
+        
+        function getDepartmentContent(department, icon, name) {
+            const isAr = currentLanguage === 'ar';
+            // Simplified department view: show icons and counts only (no sensitive details)
+            return `
+                <div class="section-header">
+                    <h2>${isAr ? 'عرض مختصر للقسم' : 'Department Snapshot'} - ${name}</h2>
+                    <p>${isAr ? 'عرض مبسط: أي تفاصيل حساسة مخفية' : 'Simplified view: sensitive details hidden'}</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="${icon}"></i>
+                        <h3>${isAr ? 'إجمالي السجلات' : 'Total Records'}</h3>
+                        <div class="value">${Math.floor(Math.random() * 200 + 1)}</div>
+                        <p style="color:var(--gray);">${isAr ? 'أيقونات وتقارير فقط' : 'Icons & summary only'}</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>${isAr ? 'التقارير المتاحة' : 'Available Reports'}</h3>
+                        <div class="value">${Math.floor(Math.random() * 20 + 1)}</div>
+                        <p style="color:var(--gray);">${isAr ? 'عرض موجز' : 'Brief summary'}</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>${isAr ? 'المستخدمون النشطاء' : 'Active Users'}</h3>
+                        <div class="value">${Math.floor(Math.random() * 50 + 1)}</div>
+                        <p style="color:var(--gray);">${isAr ? 'عرض رمزي فقط' : 'Icon-only display'}</p>
+                    </div>
+                </div>
+                <div style="margin-top:20px;">
+                    <button class="send-btn" onclick="addReport('${department}')"><i class="fas fa-plus"></i> ${isAr ? 'إضافة تقرير' : 'Add Report'}</button>
+                    <button class="print-btn" onclick="exportToPDF()"><i class="fas fa-file-pdf"></i> ${isAr ? 'تصدير إلى PDF' : 'Export to PDF'}</button>
+                </div>
+            `;
+        }
+        
+        function getAccountingContent() {
+            const isAr = currentLanguage === 'ar';
+            return `
+                <div class="section-header">
+                    <h2>${isAr ? 'قسم المحاسبة' : 'Accounting Department'}</h2>
+                    <p>${isAr ? 'الإشراف المالي وتحليل جميع الأقسام' : 'Financial oversight and analysis for all departments'}</p>
+                </div>
+                
+                <div class="report-card">
+                    <h3><i class="fas fa-file-invoice-dollar"></i> ${isAr ? 'الملخص المالي' : 'Financial Summary'}</h3>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>${isAr ? 'القسم' : 'Department'}</th>
+                                <th>${isAr ? 'الإيرادات الشهرية' : 'Monthly Revenue'}</th>
+                                <th>${isAr ? 'المصروفات الشهرية' : 'Monthly Expenses'}</th>
+                                <th>${isAr ? 'صافي الربح' : 'Net Profit'}</th>
+                                <th>${isAr ? 'هامش الربح' : 'Profit Margin'}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>${isAr ? 'صالون المدى' : 'Salon Al Mada'}</td><td>SD 7,500,500</td><td>SD 36,750</td><td>SD 36,750</td><td>50%</td></tr>
+                            <tr><td>${isAr ? 'مغاسل المدى للسيارات' : 'Al Mada Car Wash'}</td><td>SD 56,700</td><td>SD 28,350</td><td>SD 28,350</td><td>50%</td></tr>
+                            <tr><td>${isAr ? 'مغسلة المدى الاتوماتيكية' : 'Al Mada Laundry'}</td><td>SD 36,900</td><td>SD 18,450</td><td>SD 18,450</td><td>50%</td></tr>
+                            <tr><td>${isAr ? 'تحلية مياه المدى' : 'Al Mada Desalination'}</td><td>SD 93,000</td><td>SD 46,500</td><td>SD 46,500</td><td>50%</td></tr>
+                            <tr><td><strong>${isAr ? 'المجموع' : 'Total'}</strong></td><td><strong>SD 259,100</strong></td><td><strong>SD 130,050</strong></td><td><strong>SD 129,050</strong></td><td><strong>49.8%</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="report-card" style="margin-top: 20px;">
+                    <h3><i class="fas fa-chart-pie"></i> ${isAr ? 'تفصيل المصروفات' : 'Expense Breakdown'}</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;">SD 45,000</div>
+                            <div>${isAr ? 'الرواتب والأجور' : 'Salaries & Wages'}</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; color: var(--secondary); margin-bottom: 10px;">SD 28,500</div>
+                            <div>${isAr ? 'اللوازم والمواد' : 'Supplies & Materials'}</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; color: var(--success); margin-bottom: 10px;">SD 18,000</div>
+                            <div>${isAr ? 'المرافق' : 'Utilities'}</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; color: var(--warning); margin-bottom: 10px;">SD 38,550</div>
+                            <div>${isAr ? 'الصيانة والأخرى' : 'Maintenance & Other'}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="report-card" style="margin-top: 20px;">
+                    <h3><i class="fas fa-dollar-sign"></i> ${isAr ? 'إدخالات المصروفات' : 'Expense Entries'}</h3>
+                    <form id="expenseForm-accounting" style="margin-top: 15px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; margin-bottom: 15px;">
+                            <input type="date" placeholder="${isAr ? 'التاريخ' : 'Date'}" required>
+                            <input type="number" placeholder="${isAr ? 'المبلغ' : 'Amount'}" step="0.01" required>
+                            <input type="text" placeholder="${isAr ? 'الوصف' : 'Description'}" required>
+                        </div>
+                        <button type="submit" class="send-btn">${isAr ? 'إضافة مصروف' : 'Add Expense'}</button>
+                    </form>
+                    <div id="expenseList-accounting" style="margin-top: 15px;">
+                        <p style="color: var(--gray);">${isAr ? 'لا توجد مصروفات مسجلة' : 'No expenses recorded'}</p>
+                    </div>
+                </div>
+                
+                <div class="report-card" style="margin-top: 20px;">
+                    <h3><i class="fas fa-shopping-cart"></i> ${isAr ? 'إدخالات المشتريات' : 'Purchase Entries'}</h3>
+                    <form id="purchaseForm-accounting" style="margin-top: 15px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; margin-bottom: 15px;">
+                            <input type="date" placeholder="${isAr ? 'التاريخ' : 'Date'}" required>
+                            <input type="number" placeholder="${isAr ? 'المبلغ' : 'Amount'}" step="0.01" required>
+                            <input type="text" placeholder="${isAr ? 'الوصف' : 'Description'}" required>
+                        </div>
+                        <button type="submit" class="send-btn">${isAr ? 'إضافة مشتريات' : 'Add Purchase'}</button>
+                    </form>
+                    <div id="purchaseList-accounting" style="margin-top: 15px;">
+                        <p style="color: var(--gray);">${isAr ? 'لا توجد مشتريات مسجلة' : 'No purchases recorded'}</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <button class="send-btn" onclick="addReport('accounting')"><i class="fas fa-plus"></i> ${isAr ? 'إضافة تقرير' : 'Add Report'}</button>
+                    <button class="print-btn" onclick="exportToPDF()"><i class="fas fa-file-pdf"></i> ${isAr ? 'تصدير إلى PDF' : 'Export to PDF'}</button>
+                </div>
+            `;
+        }
+        
+        function getCommunicationContent() {
+            const isAr = currentLanguage === 'ar';
+            return `
+                <div class="section-header">
+                    <h2>${isAr ? 'الرسائل ومشاركة الملفات' : 'Messages & File Sharing'}</h2>
+                    <p>${isAr ? 'التواصل مع الإدارة ومشاركة الملفات بشكل آمن' : 'Communicate with management and share files securely'}</p>
+                </div>
+                
+                <div class="communication-section">
+                    <h3><i class="fas fa-paper-plane"></i> ${isAr ? 'إرسال رسالة إلى الإدارة' : 'Send Message to Management'}</h3>
+                    <textarea id="messageInput" class="message-input" placeholder="${isAr ? 'اكتب رسالتك إلى الإدارة هنا...' : 'Type your message to management here...'}"></textarea>
+                    
+                    <div class="file-upload" id="fileUploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p><strong>${isAr ? 'انقر لإرفاق الملفات' : 'Click to attach files'}</strong></p>
+                        <p style="font-size: 0.9rem; color: var(--gray);">${isAr ? 'الصور، التقارير، الفواتير، أو أي وثيقة' : 'Images, reports, invoices, or any document'}</p>
+                        <input type="file" id="fileInput" style="display: none;" multiple>
+                    </div>
+                    
+                    <div>
+                        <button id="sendMessageBtn" class="send-btn"><i class="fas fa-paper-plane"></i> ${isAr ? 'إرسال الرسالة' : 'Send Message'}</button>
+                        <!-- Notification button removed per UX request -->
+                        <button class="send-btn" onclick="sendCVToAccountant()" style="background: var(--success);"><i class="fas fa-user-tie"></i> ${isAr ? 'إرسال السيرة الذاتية للمحاسب' : 'Send CV to Accountant'}</button>
+                        <button class="print-btn" onclick="exportToPDF()"><i class="fas fa-file-pdf"></i> ${isAr ? 'تصدير إلى PDF' : 'Export to PDF'}</button>
+                    </div>
+                </div>
+                
+                <div class="communication-section">
+                    <h3><i class="fas fa-inbox"></i> ${isAr ? 'الرسائل الحديثة' : 'Recent Messages'}</h3>
+                    <div class="messages-container" id="messagesContainer"></div>
+                    <div style="margin-top:12px; display:flex; gap:10px;">
+                        <button class="send-btn" onclick="openRepliesModal()">${isAr ? 'عرض الردود' : 'View Replies'}</button>
+                        <button class="send-btn" onclick="openReportsModal()">${isAr ? 'عرض التقارير' : 'View Reports'}</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Communication handlers are attached when the communication section is displayed
+        function setupCommunicationHandlers() {
+            const uploadArea = document.getElementById('fileUploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const sendBtn = document.getElementById('sendMessageBtn');
+
+            if (uploadArea && fileInput) {
+                uploadArea.addEventListener('click', function() { fileInput.click(); });
+
+                fileInput.addEventListener('change', function(e) {
+                    if (e.target.files.length > 0) {
+                        const fileNames = Array.from(e.target.files).map(f => f.name).join(', ');
+                        uploadArea.innerHTML = `
+                            <p><strong>${e.target.files.length} file(s) selected</strong></p>
+                            <p style="font-size: 0.9rem; color: var(--gray);">${fileNames}</p>
+                            <input type="file" id="fileInput" style="display: none;" multiple>
+                        `;
+                        // re-bind click after replacing innerHTML
+                        const newUpload = document.getElementById('fileUploadArea');
+                        if (newUpload) newUpload.addEventListener('click', function() { document.getElementById('fileInput').click(); });
+                    }
+                });
+            }
+
+            if (sendBtn) sendBtn.addEventListener('click', sendMessage);
+
+            renderMessages();
+            // ensure replies/reports buttons reflect current language
+            const repliesBtn = document.querySelector('.communication-section button[onclick="openRepliesModal()"]');
+            if (repliesBtn) repliesBtn.textContent = currentLanguage === 'ar' ? 'عرض الردود' : 'View Replies';
+            const reportsBtn = document.querySelector('.communication-section button[onclick="openReportsModal()"]');
+            if (reportsBtn) reportsBtn.textContent = currentLanguage === 'ar' ? 'عرض التقارير' : 'View Reports';
+        }
+
+        function renderMessages() {
+            const container = document.getElementById('messagesContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            // show newest first
+            messages.slice().reverse().forEach(msg => {
+                const item = document.createElement('div');
+                item.className = 'message-item';
+                const header = document.createElement('div');
+                header.className = 'message-header';
+                header.innerHTML = `<span>${msg.sender}</span><span>${msg.time}</span>`;
+                const content = document.createElement('div');
+                content.className = 'message-content';
+                content.textContent = msg.content;
+                if (msg.attachments && msg.attachments.length) {
+                    msg.attachments.forEach(a => {
+                        const att = document.createElement('div');
+                        att.className = 'file-attachment';
+                        att.innerHTML = `<i class="fas fa-file"></i> ${a}`;
+                        content.appendChild(att);
+                    });
+                }
+                item.appendChild(header);
+                item.appendChild(content);
+                container.appendChild(item);
+            });
+            // persist messages snapshot
+            saveToStorage('sc_messages', messages);
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const fileInput = document.getElementById('fileInput');
+            if (!input) return alert(currentLanguage === 'ar' ? 'خطاء: لا يمكن الوصول إلى حقل الرسالة.' : 'Error: message input not found.');
+            const content = input.value.trim();
+            if (!content) return alert(currentLanguage === 'ar' ? 'الرجاء كتابة رسالة قبل الإرسال.' : 'Please enter a message before sending.');
+
+            const atts = [];
+            if (fileInput && fileInput.files.length) {
+                for (let i = 0; i < fileInput.files.length; i++) atts.push(fileInput.files[i].name);
+            }
+
+            const now = new Date();
+            const timeStr = now.toLocaleString();
+            messages.push({ sender: currentUser ? currentUser.name : (currentLanguage === 'ar' ? 'مستخدم' : 'User'), time: timeStr, content, attachments: atts });
+            renderMessages();
+            input.value = '';
+            if (fileInput) fileInput.value = '';
+            // reset upload area text
+            const uploadArea = document.getElementById('fileUploadArea');
+            if (uploadArea) uploadArea.innerHTML = `\n                <i class="fas fa-cloud-upload-alt"></i>\n                <p><strong>${currentLanguage === 'ar' ? 'انقر لإرفاق الملفات' : 'Click to attach files'}</strong></p>\n                <p style="font-size: 0.9rem; color: var(--gray);">${currentLanguage === 'ar' ? 'الصور، التقارير، الفواتير، أو أي وثيقة' : 'Images, reports, invoices, or any document'}</p>\n                <input type="file" id="fileInput" style="display: none;" multiple>\n            `;
+            if (uploadArea) uploadArea.addEventListener('click', function() { document.getElementById('fileInput').click(); });
+            // persist messages to localStorage
+            saveToStorage('sc_messages', messages);
+            alert(currentLanguage === 'ar' ? 'تم إرسال الرسالة بنجاح!' : 'Message sent successfully!');
+        }
+        
+        function printMessage() {
+            exportToPDF();
+        }
+        
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            sidebar.classList.toggle('hidden');
+            mainContent.classList.toggle('full-width');
+        }
+        
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ar' : 'en';
+            // persist preference
+            saveToStorage('sc_lang', currentLanguage);
+            document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+            document.body.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+            // Update all UI elements
+            updateUI();
+        }
+        
+        function updateUI() {
+            // Update title
+            document.title = getLabel('title') || (currentLanguage === 'ar' ? 'نظام إدارة المجمع الخدمي' : 'Service Complex Management System');
+            // Update login page if visible
+            if (document.getElementById('loginPage').style.display !== 'none') {
+                document.querySelector('.login-title').textContent = currentLanguage === 'ar' ? 'مجمع المدى الخدمى' : ' Al Mada Service Complex';
+                document.querySelector('.login-subtitle').textContent = currentLanguage === 'ar' ? 'نظام إدارة خدمات المجمع' : 'Multi-Service Management System';
+                document.querySelector('.login-right h2').textContent = currentLanguage === 'ar' ? 'تسجيل الدخول' : 'Sign In';
+                document.querySelector('label[for="username"]').textContent = currentLanguage === 'ar' ? 'معرف المستخدم' : 'User ID';
+                document.getElementById('username').placeholder = currentLanguage === 'ar' ? 'أدخل معرف المستخدم' : 'Enter your user ID';
+                document.querySelector('label[for="password"]').textContent = currentLanguage === 'ar' ? 'كلمة المرور' : 'Password';
+                document.getElementById('password').placeholder = currentLanguage === 'ar' ? 'أدخل كلمة المرور' : 'Enter your password';
+                document.querySelector('.login-btn').textContent = currentLanguage === 'ar' ? 'دخول' : 'Login';
+                // login page language button shows option to switch
+                const loginLangBtn = document.querySelector('.lang-toggle');
+                if (loginLangBtn) loginLangBtn.textContent = getLabel('buttons.arabic') || (currentLanguage === 'ar' ? 'English' : 'العربية');
+            } else {
+                // Update dashboard
+                updateDashboard();
+                updateNotifCount();
+                showSection(currentSection);
+                const dashLangBtn = document.querySelector('.arabic-btn');
+                if (dashLangBtn) dashLangBtn.textContent = getLabel('buttons.arabic') || (currentLanguage === 'ar' ? 'English' : 'العربية');
+                const logoutBtn = document.querySelector('.logout-btn');
+                if (logoutBtn) logoutBtn.textContent = getLabel('buttons.logout') || (currentLanguage === 'ar' ? 'تسجيل الخروج' : 'Logout');
+                const editBtn = document.getElementById('editProfileBtn');
+                if (editBtn) editBtn.textContent = currentLanguage === 'ar' ? 'تعديل' : 'Edit';
+            }
+        }
+
+        function openProfileModal() {
+            if (!currentUser) return alert(currentLanguage === 'ar' ? 'يرجى تسجيل الدخول أولاً.' : 'Please log in first.');
+            const isAr = currentLanguage === 'ar';
+            const backdrop = document.getElementById('modalBackdrop');
+            const modal = document.getElementById('modal');
+            if (!backdrop || !modal) return;
+            modal.innerHTML = `
+                <h3>${isAr ? 'تحرير الملف الشخصي' : 'Edit Profile'}</h3>
+                <div class="row">
+                    <input id="profileName" placeholder="${isAr ? 'اسم العرض' : 'Display name'}" value="${currentUser.name}">
+                    <input id="profileUsername" placeholder="${isAr ? 'اسم المستخدم' : 'Username'}" value="${currentUser.id}">
+                </div>
+                <div class="row">
+                    <input id="profilePassword" type="password" placeholder="${isAr ? 'كلمة المرور الجديدة (اتركها فارغة لعدم التغيير)' : 'New password (leave blank to keep)'}">
+                </div>
+                <div class="modal-actions">
+                    <button class="print-btn" onclick="closeModal()">${isAr ? 'إلغاء' : 'Cancel'}</button>
+                    <button class="send-btn" onclick="saveProfile()">${isAr ? 'حفظ' : 'Save'}</button>
+                </div>
+            `;
+            backdrop.style.display = 'flex';
+        }
+
+        function saveProfile() {
+            const name = document.getElementById('profileName').value.trim();
+            const newUsername = document.getElementById('profileUsername').value.trim();
+            const newPw = document.getElementById('profilePassword').value;
+            if (!name || !newUsername) return alert(currentLanguage === 'ar' ? 'الرجاء تعبئة الحقول المطلوبة.' : 'Please fill required fields.');
+            // if username changed and not taken
+            if (newUsername !== currentUser.id && users[newUsername]) return alert(currentLanguage === 'ar' ? 'اسم المستخدم موجود بالفعل.' : 'Username already exists.');
+            // move user data if username changed
+            if (newUsername !== currentUser.id) {
+                users[newUsername] = { ...users[currentUser.id] };
+                delete users[currentUser.id];
+                currentUser.id = newUsername;
+            }
+            users[currentUser.id].name = name;
+            if (newPw) {
+                users[currentUser.id].password = newPw;
+                users[currentUser.id].passwordChanged = true;
+            }
+            currentUser.name = name;
+            document.getElementById('userName').textContent = name + ' (' + currentUser.id + ')';
+            saveToStorage('sc_users', users);
+            closeModal();
+            alert(currentLanguage === 'ar' ? 'تم حفظ الملف الشخصي.' : 'Profile saved.');
+        }
+        
+        function setupFormHandlers(sectionId) {
+            if (sectionId !== 'communication') {
+                const expenseForm = document.getElementById(`expenseForm-${sectionId}`);
+                const purchaseForm = document.getElementById(`purchaseForm-${sectionId}`);
+                
+                if (expenseForm) {
+                    expenseForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        const inputs = e.target.querySelectorAll('input');
+                        const date = inputs[0].value;
+                        const amount = inputs[1].value;
+                        const desc = inputs[2].value;
+                        addExpense(sectionId, date, amount, desc);
+                        e.target.reset();
+                    });
+                }
+                
+                if (purchaseForm) {
+                    purchaseForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        const inputs = e.target.querySelectorAll('input');
+                        const date = inputs[0].value;
+                        const amount = inputs[1].value;
+                        const desc = inputs[2].value;
+                        addPurchase(sectionId, date, amount, desc);
+                        e.target.reset();
+                    });
+                }
+            } else {
+                // Attach communication handlers when communication section is loaded
+                setupCommunicationHandlers();
+            }
+        }
+        
+        function addExpense(dept, date, amount, desc) {
+            const list = document.getElementById(`expenseList-${dept}`);
+            const item = document.createElement('div');
+            item.style.padding = '10px';
+            item.style.borderBottom = '1px solid var(--light-gray)';
+            item.innerHTML = `<strong>${date}</strong>: $${amount} - ${desc}`;
+            list.appendChild(item);
+        }
+        
+        function addPurchase(dept, date, amount, desc) {
+            const list = document.getElementById(`purchaseList-${dept}`);
+            const item = document.createElement('div');
+            item.style.padding = '10px';
+            item.style.borderBottom = '1px solid var(--light-gray)';
+            item.innerHTML = `<strong>${date}</strong>: $${amount} - ${desc}`;
+            list.appendChild(item);
+        }
+        
+        function sendCVToAccountant() {
+            // Simulate file upload for CV
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.pdf,.doc,.docx';
+            input.onchange = function(e) {
+                if (e.target.files.length > 0) {
+                    alert(currentLanguage === 'ar' ? 'تم إرسال السيرة الذاتية إلى المحاسب!' : 'CV sent to Accountant!');
+                }
+            };
+            input.click();
+        }
+
+        // Replies modal: view and send replies (with file attachments)
+        function openRepliesModal() {
+            const isAr = currentLanguage === 'ar';
+            const backdrop = document.getElementById('modalBackdrop');
+            const modal = document.getElementById('modal');
+            if (!backdrop || !modal) return;
+            modal.innerHTML = `<h3>${isAr ? 'الردود' : 'Replies'}</h3><div id="repliesList" style="max-height:300px; overflow:auto; margin-bottom:10px;"></div>
+                <div style="margin-top:10px;"><textarea id="replyText" placeholder="${isAr ? 'اكتب ردك هنا...' : 'Type your reply...'}" style="width:100%; min-height:80px;"></textarea></div>
+                <div style="margin-top:10px;"><input type="file" id="replyFileInput"></div>
+                <div class="modal-actions"><button class="print-btn" onclick="closeModal()">${isAr ? 'إلغاء' : 'Cancel'}</button><button class="send-btn" onclick="sendReply()">${isAr ? 'إرسال رد' : 'Send Reply'}</button></div>`;
+            backdrop.style.display = 'flex';
+            const list = document.getElementById('repliesList');
+            messages.slice().reverse().forEach(m => {
+                const d = document.createElement('div'); d.className = 'message-item'; d.style.marginBottom = '8px';
+                d.innerHTML = `<div class="message-header"><span>${m.sender}</span><span>${m.time}</span></div><div class="message-content">${m.content}</div>`;
+                if (m.attachments && m.attachments.length) {
+                    m.attachments.forEach(a => d.querySelector('.message-content').innerHTML += `<div class="file-attachment">${a}</div>`);
+                }
+                list.appendChild(d);
+            });
+        }
+
+        function sendReply() {
+            const text = document.getElementById('replyText').value.trim();
+            const fileInput = document.getElementById('replyFileInput');
+            if (!text) return alert(currentLanguage === 'ar' ? 'الرجاء كتابة رد قبل الإرسال.' : 'Please write a reply before sending.');
+            const atts = [];
+            if (fileInput && fileInput.files.length) for (let i=0;i<fileInput.files.length;i++) atts.push(fileInput.files[i].name);
+            const now = new Date();
+            messages.push({ sender: currentUser ? currentUser.name : (currentLanguage === 'ar' ? 'مستخدم' : 'User'), time: now.toLocaleString(), content: text, attachments: atts });
+            saveToStorage('sc_messages', messages);
+            closeModal();
+            renderMessages();
+            alert(currentLanguage === 'ar' ? 'تم إرسال الرد.' : 'Reply sent.');
+        }
+
+        function sendMessageFromReport(timeId) {
+            const isAr = currentLanguage === 'ar';
+            const target = document.getElementById('msgTarget').value;
+            const text = document.getElementById('msgFromReport').value.trim();
+            if (!text) return alert(isAr ? 'الرجاء كتابة رسالة.' : 'Please enter a message.');
+            let recipientType = null;
+            let recipient = null;
+            if (target === 'manager') { recipientType = 'role'; recipient = 'manager'; }
+            else if (target === 'accountant') { recipientType = 'role'; recipient = 'accountant'; }
+            else { recipientType = 'department'; recipient = currentUser ? currentUser.department : null; }
+            const now = new Date();
+            messages.push({ sender: currentUser ? currentUser.name : 'User', time: now.toLocaleString(), content: text, attachments: [], recipientType, recipient });
+            saveToStorage('sc_messages', messages);
+            closeModal();
+            renderMessages();
+            alert(isAr ? 'تم إرسال الرسالة.' : 'Message sent.');
+        }
+
+        // Reports modal: list and view reports saved to localStorage
+        function openReportsModal() {
+            const isAr = currentLanguage === 'ar';
+            const backdrop = document.getElementById('modalBackdrop');
+            const modal = document.getElementById('modal');
+            if (!backdrop || !modal) return;
+            modal.innerHTML = `<h3>${isAr ? 'التقارير المحفوظة' : 'Saved Reports'}</h3><div id="reportsList" style="max-height:320px; overflow:auto;"></div><div class="modal-actions"><button class="print-btn" onclick="closeModal()">${isAr ? 'إغلاق' : 'Close'}</button></div>`;
+            backdrop.style.display = 'flex';
+            const list = document.getElementById('reportsList');
+            if (!reports || !reports.length) { list.innerHTML = `<p style="color:var(--gray);">${isAr ? 'لا توجد تقارير محفوظة' : 'No saved reports'}</p>`; return; }
+            // filter reports by permission: admin/manager see all, others see only their department
+            const visible = reports.filter(r => {
+                if (!currentUser) return false;
+                if (currentUser.role === 'admin' || currentUser.role === 'manager') return true;
+                return r.department === currentUser.department;
+            });
+            if (!visible.length) { list.innerHTML = `<p style="color:var(--gray);">${isAr ? 'لا توجد تقارير متاحة لقسمك' : 'No reports available for your department'}</p>`; return; }
+            visible.slice().reverse().forEach((r, idx) => {
+                const item = document.createElement('div'); item.className = 'report-card'; item.style.marginBottom = '10px';
+                // attachments summary
+                let attsHtml = '';
+                if (r.attachments && r.attachments.length) {
+                    attsHtml = '<div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">' + r.attachments.map(a => `<div class="file-attachment" style="padding:6px; font-size:0.9rem;">${a.name || a}</div>`).join('') + '</div>';
+                }
+                const unreadBadge = r.unread ? `<span style=\"background:var(--warning);color:#000;padding:2px 6px;border-radius:10px;margin-left:8px;font-size:0.8rem;\">${isAr ? 'جديد' : 'NEW'}</span>` : '';
+                const statusLabel = r.status ? `<span style=\"margin-left:8px;color:var(--gray);font-size:0.85rem;\">[${r.status}]</span>` : '';
+                item.innerHTML = `<h4 style=\"display:flex;align-items:center;gap:8px;\">${r.title}${unreadBadge}${statusLabel}</h4><p style=\"color:var(--gray);\">${r.department} - ${new Date(r.time).toLocaleString()}</p>${attsHtml}<div style=\"display:flex; gap:8px; margin-top:8px;\"><button class=\"send-btn\" onclick=\"viewReportDetail_byId('${r.time}')\">${isAr ? 'عرض' : 'View'}</button><button class=\"send-btn\" onclick=\"openReportReplyModal('${r.time}')\">${isAr ? 'رد' : 'Reply'}</button></div>`;
+                list.appendChild(item);
+            });
+            // mark visible reports as read for this user
+            visible.forEach(rr => { rr.unread = false; });
+            saveToStorage('sc_reports', reports);
+            updateNotifCount();
+        }
+
+        // view report by unique time id (time used as identifier)
+        let selectedReportId = null;
+        function viewReportDetail_byId(timeId) {
+            const isAr = currentLanguage === 'ar';
+            const r = reports.find(rr => rr.time === timeId);
+            if (!r) return alert(isAr ? 'التقرير غير موجود.' : 'Report not found.');
+            // permission check
+            if (!(currentUser && (currentUser.role === 'admin' || currentUser.role === 'manager' || r.department === currentUser.department))) {
+                return alert(isAr ? 'ليس لديك إذن لعرض هذا التقرير.' : 'You do not have permission to view this report.');
+            }
+            selectedReportId = timeId;
+            const backdrop = document.getElementById('modalBackdrop');
+            const modal = document.getElementById('modal');
+            modal.innerHTML = `<h3>${r.title}</h3><p style="color:var(--gray);">${r.department} - ${new Date(r.time).toLocaleString()} - ${r.author}</p><div style="white-space:pre-wrap; margin-top:10px;">${r.body}</div>`;
+            if (r.attachments && r.attachments.length) {
+                modal.innerHTML += `<div style="margin-top:10px;">${r.attachments.map(a=>{
+                    if (a.type && a.type.startsWith('image/') && a.data) return `<div class="file-attachment"><img src="${a.data}" style="max-width:100%; height:auto; display:block; margin-bottom:6px;"/><div>${a.name}</div></div>`;
+                    // otherwise provide download link via data URL
+                    if (a.data) return `<div class="file-attachment"><a href="${a.data}" download="${a.name}">${a.name}</a></div>`;
+                    return `<div class="file-attachment">${a.name}</div>`;
+                }).join('')}</div>`;
+            }
+            // mark this report as read and update notifications
+            r.unread = false;
+            saveToStorage('sc_reports', reports);
+            updateNotifCount();
+            // message option: send to manager/accountant/department
+            modal.innerHTML += `<div style="margin-top:12px;"><label>${isAr ? 'أرسِل رسالة إلى' : 'Send message to'}</label><select id="msgTarget"><option value="manager">${isAr ? 'المدير' : 'Manager'}</option><option value="accountant">${isAr ? 'المحاسب' : 'Accountant'}</option><option value="department">${isAr ? 'القسم' : 'Department'}</option></select></div>`;
+            modal.innerHTML += `<div style="margin-top:8px;"><textarea id="msgFromReport" placeholder="${isAr ? 'اكتب رسالتك...' : 'Type your message...'}" style="width:100%; min-height:80px;"></textarea></div>`;
+            modal.innerHTML += `<div class="modal-actions"><button class="print-btn" onclick="printReportDetail()">${isAr ? 'طباعة التقرير' : 'Print Report'}</button><button class="print-btn" onclick="openReportsModal()">${isAr ? 'رجوع' : 'Back'}</button><button class="send-btn" onclick="sendMessageFromReport('${timeId}')">${isAr ? 'إرسال رسالة' : 'Send Message'}</button><button class="send-btn" onclick="requestConfirmationForReport('${timeId}')">${isAr ? 'طلب تأكيد' : 'Request Confirmation'}</button><button class="send-btn" onclick="confirmReport('${timeId}')">${isAr ? 'تأكيد' : 'Confirm'}</button></div>`;
+            backdrop.style.display = 'flex';
+        }
+        
+        function exportToPDF() {
+            window.print();
+        }
+        
+        function addReport(department) {
+            // open modal to create a report and optionally attach files
+            openReportModal(department);
+        }
+
+        function openReportModal(department) {
+            const backdrop = document.getElementById('modalBackdrop');
+            const modal = document.getElementById('modal');
+            if (!backdrop || !modal) return;
+            const isAr = currentLanguage === 'ar';
+            modal.innerHTML = `
+                <h3>${isAr ? 'إعداد وإرسال تقرير' : 'Prepare & Send Report'} - ${department}</h3>
+                <div class="row">
+                    <input id="reportTitle" placeholder="${isAr ? 'عنوان التقرير' : 'Report title'}">
+                    <input id="reportDate" type="date">
+                </div>
+                <div>
+                    <textarea id="reportBody" placeholder="${isAr ? 'محتوى التقرير...' : 'Report contents...'}" style="width:100%; min-height:120px; padding:8px; border:1px solid var(--light-gray); border-radius:6px;"></textarea>
+                </div>
+                <div class="row">
+                    <input type="file" id="reportFileInput" multiple>
+                </div>
+                <div class="modal-actions">
+                    <button class="print-btn" onclick="closeModal()">${isAr ? 'إلغاء' : 'Cancel'}</button>
+                    <button class="send-btn" onclick="sendReport('${department}')">${isAr ? 'إرسال التقرير' : 'Send Report'}</button>
+                </div>
+            `;
+            backdrop.style.display = 'flex';
+        }
+
+        function closeModal() {
+            const backdrop = document.getElementById('modalBackdrop');
+            if (backdrop) backdrop.style.display = 'none';
+        }
+
+        // sendReport: read files as data URLs and persist full report (including attachments data)
+        function sendReport(department) {
+            const title = document.getElementById('reportTitle').value || (currentLanguage === 'ar' ? 'تقرير' : 'Report');
+            const body = document.getElementById('reportBody').value || '';
+            const fileInput = document.getElementById('reportFileInput');
+            const files = (fileInput && fileInput.files) ? Array.from(fileInput.files) : [];
+            const now = new Date();
+            const report = { department, title, body, attachments: [], time: now.toISOString(), author: currentUser ? currentUser.name : 'User', unread: true, status: 'new' };
+
+            if (!files.length) {
+                reports.push(report);
+                // create a notification message for reports
+                const notifMsg = { sender: 'System', time: now.toLocaleString(), content: `${currentUser ? currentUser.name : 'User'} ${currentLanguage === 'ar' ? 'أرسل تقريرًا' : 'sent a report'}: ${title}`, attachments: [], reportId: report.time };
+                messages.push(notifMsg);
+                saveToStorage('sc_reports', reports);
+                saveToStorage('sc_messages', messages);
+                updateNotifCount();
+                renderMessages();
+                closeModal();
+                alert(currentLanguage === 'ar' ? 'تم إرسال التقرير وحفظه محليًا.' : 'Report sent and saved locally.');
+                return;
+            }
+
+            // read files as data URLs (images/doc previews)
+            let readCount = 0;
+            files.forEach(f => {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    report.attachments.push({ name: f.name, type: f.type, data: ev.target.result });
+                    readCount++;
+                    if (readCount === files.length) {
+                        reports.push(report);
+                        // create a notification message for reports including file names
+                        const notifMsg = { sender: 'System', time: now.toLocaleString(), content: `${currentUser ? currentUser.name : 'User'} ${currentLanguage === 'ar' ? 'أرسل تقريرًا' : 'sent a report'}: ${title}`, attachments: report.attachments.map(a=>a.name), reportId: report.time };
+                        messages.push(notifMsg);
+                        saveToStorage('sc_reports', reports);
+                        saveToStorage('sc_messages', messages);
+                        updateNotifCount();
+                        renderMessages();
+                        closeModal();
+                        alert(currentLanguage === 'ar' ? 'تم إرسال التقرير وحفظه محليًا.' : 'Report sent and saved locally.');
+                    }
+                };
+                reader.readAsDataURL(f);
+            });
+        }
+
+        // update notification badge for unread reports visible to current user
+        function updateNotifCount() {
+            try {
+                const badge = document.getElementById('notifCount');
+                if (!badge) return;
+                const count = reports.filter(r => r.unread && (currentUser && (currentUser.role === 'admin' || currentUser.role === 'manager' || r.department === currentUser.department))).length;
+                badge.textContent = count > 0 ? String(count) : '0';
+            } catch(e) { console.warn(e); }
+        }
+
+        // Reply specifically to a report (opens a reply modal tied to a report)
+        function openReportReplyModal(timeId) {
+            const isAr = currentLanguage === 'ar';
+            const r = reports.find(rr => rr.time === timeId);
+            if (!r) return alert(isAr ? 'التقرير غير موجود.' : 'Report not found.');
+            const backdrop = document.getElementById('modalBackdrop');
+            const modal = document.getElementById('modal');
+            modal.innerHTML = `<h3>${isAr ? 'رد على التقرير' : 'Reply to Report'} - ${r.title}</h3><div style="margin-bottom:8px;color:var(--gray);">${r.department} - ${new Date(r.time).toLocaleString()} - ${r.author}</div><textarea id="replyToReportText" placeholder="${isAr ? 'اكتب ردك هنا...' : 'Type your reply here...'}" style="width:100%; min-height:100px;"></textarea><div style="margin-top:8px;"><input type="file" id="replyToReportFile" multiple></div><div class="modal-actions"><button class="print-btn" onclick="closeModal()">${isAr ? 'إلغاء' : 'Cancel'}</button><button class="send-btn" onclick="sendReplyForReport('${timeId}')">${isAr ? 'إرسال رد' : 'Send Reply'}</button></div>`;
+            backdrop.style.display = 'flex';
+        }
+
+        function sendReplyForReport(timeId) {
+            const isAr = currentLanguage === 'ar';
+            const text = document.getElementById('replyToReportText').value.trim();
+            const fileInput = document.getElementById('replyToReportFile');
+            if (!text) return alert(isAr ? 'الرجاء كتابة رد قبل الإرسال.' : 'Please write a reply before sending.');
+            const atts = [];
+            if (fileInput && fileInput.files.length) for (let i=0;i<fileInput.files.length;i++) atts.push(fileInput.files[i].name);
+            const now = new Date();
+            messages.push({ sender: currentUser ? currentUser.name : (isAr ? 'مستخدم' : 'User'), time: now.toLocaleString(), content: text, attachments: atts, reportId: timeId });
+            saveToStorage('sc_messages', messages);
+            closeModal();
+            renderMessages();
+            alert(isAr ? 'تم إرسال الرد.' : 'Reply sent.');
+        }
+
+        // Request confirmation for a report (will mark report as awaiting confirmation)
+        function requestConfirmationForReport(timeId) {
+            const isAr = currentLanguage === 'ar';
+            const r = reports.find(rr => rr.time === timeId);
+            if (!r) return alert(isAr ? 'التقرير غير موجود.' : 'Report not found.');
+            r.status = 'awaiting_confirmation';
+            saveToStorage('sc_reports', reports);
+            const now = new Date();
+            messages.push({ sender: currentUser ? currentUser.name : (isAr ? 'مستخدم' : 'User'), time: now.toLocaleString(), content: `${isAr ? 'طلب تأكيد للتقرير' : 'Requested confirmation for report'}: ${r.title}`, attachments: [], reportId: timeId });
+            saveToStorage('sc_messages', messages);
+            renderMessages();
+            alert(isAr ? 'تم طلب التأكيد.' : 'Confirmation requested.');
+        }
+
+        // Confirm a report (mark as confirmed)
+        function confirmReport(timeId) {
+            const isAr = currentLanguage === 'ar';
+            const r = reports.find(rr => rr.time === timeId);
+            if (!r) return alert(isAr ? 'التقرير غير موجود.' : 'Report not found.');
+            r.status = 'confirmed';
+            r.unread = false;
+            saveToStorage('sc_reports', reports);
+            updateNotifCount();
+            const now = new Date();
+            messages.push({ sender: currentUser ? currentUser.name : (isAr ? 'مستخدم' : 'User'), time: now.toLocaleString(), content: `${isAr ? 'تم تأكيد التقرير' : 'Report confirmed'}: ${r.title}`, attachments: [], reportId: timeId });
+            saveToStorage('sc_messages', messages);
+            renderMessages();
+            alert(isAr ? 'تم تأكيد التقرير.' : 'Report confirmed.');
+        }
+
+        function printReportDetail() { window.print(); }
+        
+        function submitDepartmentReport(department, event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const reportData = {};
+            for (let [key, value] of formData.entries()) {
+                reportData[key] = value;
+            }
+            const reportText = Object.entries(reportData).map(([key, value]) => `${key}: ${value}`).join('\n');
+            alert(currentLanguage === 'ar' ? `تم إرسال تقرير قسم ${department} بنجاح!` : `Department report for ${department} sent successfully!`);
+            // In real app, save to database
+            form.reset();
+        }
+        
+        function logout() {
+            currentUser = null;
+            currentSection = 'overview';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('loginForm').reset();
+        }
+        
+        // Initialize with overview section active
+        document.addEventListener('DOMContentLoaded', function() {
+            // Apply initial UI language and direction
+            document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+            document.body.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+            updateUI();
+            // initial notification count
+            updateNotifCount();
+        });
+    </script>
+</body>
+</html>
